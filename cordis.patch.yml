@@ -1,0 +1,12 @@
+# dsh-prompt-polish bundle patch —— 当本 bundle 被列进 profile 的
+# dsh.profile.bundles（即 `dsh plugin --profile <name> add`）时生效。
+#
+# 一个包两张面孔：
+#   - 宿主半部（index.js）：ctx.webServer 上的 POST /prompt-polish/optimize，
+#     内部用 ctx.llm.stream() 做一次一次性改写，模型取 ctx.agentDefaultModel。
+#   - 浏览器半部（lib/client.js，经 exports["./client"] + dsh.client 声明）：
+#     在 conversation.input.left 槽注册「优化」按钮，把草稿读出来送去改写，
+#     再用 inputActions.setDraft() 写回。
+- insert:
+    - id: prompt-polish
+      name: 'dsh-prompt-polish'

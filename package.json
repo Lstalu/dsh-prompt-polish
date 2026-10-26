@@ -1,0 +1,53 @@
+{
+  "name": "dsh-prompt-polish",
+  "version": "0.1.0",
+  "description": "DSH 插件：输入框工具行里的「优化」按钮——按一下就用当前默认模型改写草稿提示词，结果回填到草稿里可继续编辑",
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./lib/client.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "lib",
+    "cordis.patch.yml",
+    "README.md",
+    "verify.ps1"
+  ],
+  "scripts": {
+    "test": "node test/client-load.test.mjs && node test/host-smoke.test.mjs"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web"
+    }
+  },
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "prompt",
+    "prompt-engineering",
+    "composer",
+    "提示词",
+    "提示词优化"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Lstalu/dsh-prompt-polish.git"
+  },
+  "homepage": "https://github.com/Lstalu/dsh-prompt-polish#readme",
+  "bugs": {
+    "url": "https://github.com/Lstalu/dsh-prompt-polish/issues"
+  },
+  "author": "Lstalu",
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT"
+}
