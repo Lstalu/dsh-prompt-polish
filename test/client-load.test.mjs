@@ -75,7 +75,9 @@ check('缺 useInput/inputActions 时安全不渲染', crashed === null && out ==
 
 let survived = true
 try {
-  ex.apply({ slots: { inject() { throw new Error('SlotOwnershipError') }, register() { throw new Error('nope') } } })
+  // 声明槽的 owner 尚未挂载时 inject 工厂可能抛错；这不是渲染期的
+  // SlotOwnershipError，也不应拖垮整个客户端启动。
+  ex.apply({ slots: { inject() { throw new Error('declared owner unavailable') }, register() { throw new Error('nope') } } })
 } catch { survived = false }
 check('槽注册失败被吞掉，不影响启动', survived)
 
