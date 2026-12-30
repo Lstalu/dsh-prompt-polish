@@ -57,8 +57,10 @@ pnpm install
 
 | 半部 | 文件 | 做什么 |
 | --- | --- | --- |
-| 宿主 | `index.js` | 在 `ctx.webServer` 上挂 `POST /prompt-polish/optimize`；收到草稿后调 `ctx.llm.stream()` 做一次**一次性模型调用**（不进入 Agent 回合、不占用会话上下文）；模型取 `ctx.agentDefaultModel.currentSelection()` |
+| 宿主 | `index.js` | 在 `ctx.webServer` 上挂 `POST /prompt-polish/optimize`（经 `ctx.effect` 托管，卸载时释放路由）；收到草稿后调 `ctx.llm.stream()` 做一次**一次性模型调用**（不进入 Agent 回合、不占用会话上下文）；模型取 `ctx.agentDefaultModel.currentSelection()` |
 | 浏览器 | `lib/client.js` | 在 `conversation.input.left` 槽注册按钮；用槽的 standard props `useInput` 读草稿与提交状态，用 `inputActions.setDraft()` 写回 |
+
+兼容目标：DSH `0.4.0-rc.2`（宿主 `webServer`、`llm.stream`、`agentDefaultModel` 与客户端 `slots`/`useInput`/`inputActions.setDraft` 契约已按新内核核对）。
 
 宿主端点带同源校验：带 `Origin` 的请求必须与请求 `Host` 一致，浏览器里打开的第三方页面无法借道调用你的模型额度。
 

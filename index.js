@@ -175,5 +175,9 @@ export function apply(ctx, config) {
     }
   }
 
-  ctx.webServer.register({ kind: 'prefix', path: ROUTE_PREFIX, handler: handle })
+  // DSH 0.4 的 webServer.register 只返回 disposer；交给 ctx.effect 托管，
+  // 让插件卸载/重载时释放路由，避免 duplicate route 阻断重挂载。
+  const registerRoute = () => ctx.webServer.register({ kind: 'prefix', path: ROUTE_PREFIX, handler: handle })
+  if (typeof ctx.effect === 'function') ctx.effect(() => registerRoute())
+  else registerRoute()
 }

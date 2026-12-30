@@ -7,13 +7,20 @@ const mod = await import(pathToFileURL(root + 'index.js').href)
 
 const calls = []
 let streamScript = 'ok'
+let disposeRoute = null
 
 const ctx = {
   webServer: {
     register({ kind, path, handler }) {
       calls.push({ kind, path })
       ctx._handler = handler
+      return () => { ctx._handler = null }
     },
+  },
+  effect(setup) {
+    const dispose = setup()
+    if (typeof dispose === 'function') disposeRoute = dispose
+    return dispose
   },
   llm: {
     async *stream(options) {
@@ -102,6 +109,9 @@ check('未知路径 → 404', (await fetch(`${base}/prompt-polish/other`)).statu
 response = await fetch(`${base}/prompt-polish/health`)
 data = await response.json()
 check('health → 200 且报告模型', response.status === 200 && data.ok === true && data.model === 'deepseek-flash', data)
+check('路由经 ctx.effect 托管，可释放', typeof disposeRoute === 'function')
+disposeRoute()
+check('dispose 后路由已解除', ctx._handler === null)
 
 server.close()
 console.log(`\n结果: ${pass} passed, ${fail} failed`)

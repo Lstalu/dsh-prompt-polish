@@ -1,6 +1,6 @@
 {
   "name": "dsh-prompt-polish",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "DSH 插件：输入框工具行里的「优化」按钮——按一下就用当前默认模型改写草稿提示词，结果回填到草稿里可继续编辑",
   "type": "module",
   "main": "index.js",
